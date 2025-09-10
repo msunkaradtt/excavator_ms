@@ -1,5 +1,3 @@
-Of course. Here is a technical reference document explaining how the simulation package can be connected to forward kinematics, inverse kinematics, and inverse dynamics.
-
 -----
 
 # **Technical Reference: Integrating Advanced Robotics Concepts**
