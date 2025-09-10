@@ -124,6 +124,13 @@ class ExcavatorArm:
             component.angular_velocity *= 0.98
             component.angle += component.angular_velocity * delta_time
 
+            if not (component.min_angle <= component.angle <= component.max_angle):
+                # Clamp the angle to the valid range to stop it from going through the physical limit.
+                component.angle = np.clip(component.angle, component.min_angle, component.max_angle)
+                # Reset velocity and acceleration to simulate a hard stop.
+                component.angular_velocity = 0
+                component.angular_acceleration = 0
+
     def check_stability(self):
         """Checks if the excavator is stable against tipping."""
         kinematics = self.get_kinematics()

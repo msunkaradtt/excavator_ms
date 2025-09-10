@@ -7,14 +7,21 @@
 # entry point for interacting with the simulation package.
 
 from .dynamics import ExcavatorArm
+from .hydraulic_system import HydraulicPump
 
 class Simulation:
     """Main class to run the excavator arm simulation."""
     def __init__(self):
         self.excavator_arm = ExcavatorArm()
+        self.pump = HydraulicPump()
 
     def run_step(self, delta_time):
-        """Runs one step of the simulation."""
+        """Update cylinder velocities based on flow"""
+        self.excavator_arm.boom_cylinder.update(delta_time)
+        self.excavator_arm.stick_cylinder.update(delta_time)
+        self.excavator_arm.bucket_cylinder.update(delta_time)
+
+        """The dynamics update would now use these velocities"""
         self.excavator_arm.update(delta_time)
         return self.excavator_arm.get_state()
 

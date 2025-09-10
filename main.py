@@ -12,8 +12,9 @@
 #
 
 import time
-from excavator_arm_sim import Simulation
-from excavator_arm_sim import ControlSystem
+from excavator_arm_sim.simulation import Simulation
+from excavator_arm_sim.controls import ControlSystem
+from excavator_arm_sim.utils.plotting import SimulationPlotter
 
 def print_state(step_name, state):
     """Helper function to print the simulation state."""
@@ -30,7 +31,8 @@ def print_state(step_name, state):
 def main():
     """Main function to run a controlled simulation."""
     sim = Simulation()
-    controller = ControlSystem(sim)
+    controller = ControlSystem(sim, sim.pump)
+    plotter = SimulationPlotter() # Create an instance of the plotter
 
     # Define a simple digging cycle based on the document's timeline
     # Each tuple is (command_name, command, duration_in_steps)
@@ -44,17 +46,35 @@ def main():
     ]
 
     print("--- Starting Excavator Arm Digging Cycle Simulation ---")
+
+    current_time = 0.0
+    time_step = 0.1
     
     for name, command, duration in dig_cycle:
         controller.execute_command(command)
         for i in range(duration):
-            state = sim.run_step(delta_time=0.1)
+            controller.update_hydraulics()
+            state = sim.run_step(delta_time=time_step)
+
+            # Log the current state for plotting
+            flow_rates = {
+                'boom': sim.excavator_arm.boom_cylinder.flow_rate_in,
+                'stick': sim.excavator_arm.stick_cylinder.flow_rate_in,
+                'bucket': sim.excavator_arm.bucket_cylinder.flow_rate_in
+            }
+
+            plotter.log_state(current_time, state, flow_rates)
             # Use carriage return to print on the same line for a smoother animation
             print_state(f"{name} [t={i+1}/{duration}]", state),
-            time.sleep(0.05)
+            time.sleep(0.01)
+            current_time += time_step
         print() # Newline after each command sequence completes
 
     print("\n--- Simulation Complete ---")
+
+    # After the simulation is done, generate the plots
+    print("Generating plots...")
+    plotter.plot_results()
 
 if __name__ == "__main__":
     main()

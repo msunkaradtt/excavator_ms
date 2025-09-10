@@ -19,35 +19,45 @@ import numpy as np
 class Boom:
     """Represents the boom of the excavator."""
     def __init__(self, mass=1800, length=5.0, inertia=1500):
-        self.mass = mass  # kg
-        self.length = length  # meters
-        # Assuming center of mass is at 40% of the length from the pivot
+        self.mass = mass
+        self.length = length
         self.center_of_mass = 0.4 * length
-        self.inertia = inertia  # kg*m^2 (moment of inertia)
-        self.angle = np.deg2rad(45)  # Start with boom raised
+        self.inertia = inertia
+        self.angle = np.deg2rad(45)
         self.angular_velocity = 0.0
         self.angular_acceleration = 0.0
+        # --- NEW: Physical Angle Limits ---
+        # A boom can typically go from 45 degrees below horizontal to 80 above.
+        self.min_angle = np.deg2rad(-45)
+        self.max_angle = np.deg2rad(80)
 
 class Stick:
     """Represents the stick (or arm) of the excavator."""
     def __init__(self, mass=900, length=3.0, inertia=500):
-        self.mass = mass  # kg
-        self.length = length  # meters, also known as 'arm'
+        self.mass = mass
+        self.length = length
         self.center_of_mass = 0.5 * length
-        self.inertia = inertia # kg*m^2
-        self.angle = np.deg2rad(90)  # Relative to the boom
+        self.inertia = inertia
+        self.angle = np.deg2rad(90)
         self.angular_velocity = 0.0
         self.angular_acceleration = 0.0
+        # --- NEW: Physical Angle Limits ---
+        # The stick's angle is relative to the boom.
+        self.min_angle = np.deg2rad(0)
+        self.max_angle = np.deg2rad(170)
 
 class Bucket:
     """Represents the bucket of the excavator."""
     def __init__(self, mass=324, width=0.9, radius=1.22):
-        self.mass = mass  # kg, for a 900mm wide bucket
-        self.width = width # meters
-        self.radius = radius # meters, Ro
-        # Approximate inertia for a filled bucket
-        self.inertia = 180  # kg*m^2
-        self.angle = np.deg2rad(30)  # Relative to the stick
+        self.mass = mass
+        self.width = width
+        self.radius = radius
+        self.inertia = 180
+        self.angle = np.deg2rad(30)
         self.angular_velocity = 0.0
         self.angular_acceleration = 0.0
-        self.soil_mass = 0 # Mass of the soil in the bucket
+        self.soil_mass = 0
+        # --- NEW: Physical Angle Limits ---
+        # The bucket's angle is relative to the stick.
+        self.min_angle = np.deg2rad(-45) # Dumped position
+        self.max_angle = np.deg2rad(120) # Curled position
