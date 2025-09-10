@@ -1,7 +1,3 @@
-Of course. Here is a technical document explaining the excavator arm simulation package, incorporating the README for a comprehensive overview.
-
------
-
 # **Technical Documentation: Excavator Arm Simulation Package**
 
 **Version 1.0**
