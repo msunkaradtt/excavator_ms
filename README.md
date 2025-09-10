@@ -5,15 +5,15 @@
 
 ## 1\. Introduction 📜
 
-This document provides a technical overview of the Excavator Arm Simulation package, a Python-based tool designed to model the rigid body dynamics of an excavator's digging arm. The package is built with a modular architecture, allowing for easy integration with various front-end solutions, control systems, or other simulation environments.
+This document provides a technical overview of the Excavator Arm Simulation package, a Python-based tool designed to model the rigid body dynamics of an excavator's digging arm. The package's modular architecture allows for easy integration with various front-end solutions, control systems, or other simulation environments.
 
-The core objective of this package is to provide a realistic simulation of an excavator's physical behavior by implementing engineering principles and dynamics equations. The model accounts for component weights, hydraulic forces, digging resistance, and machine stability, with parameters and formulas derived from excavator engineering documents.
+The core objective of this package is to provide a realistic simulation of an excavator's physical behaviour by implementing engineering principles and dynamic equations. The model accounts for component weights, hydraulic forces, digging resistance, and machine stability, with parameters and formulas derived from the excavator design document [refdoc](https://github.com/DigitalTwin-Technology/excavator_sim_py/blob/main/resources/pdf/Backhoe_parameters.pdf).
 
 -----
 
 ## 2\. System Architecture 🏗️
 
-The package is organized into a primary module, `excavator_arm_simulation`, which encapsulates all the core logic. This modular design promotes a clear separation of concerns between the physical components, their dynamics, and the control system.
+The package is organised into a primary module, `excavator_arm_simulation`, which encapsulates all the core logic. This modular design promotes a clear separation of concerns between the physical components, their dynamics, and the control system.
 
 ### **Module Breakdown**
 
