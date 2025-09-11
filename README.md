@@ -51,7 +51,7 @@ A critical feature of the simulation is its ability to check for **static stabil
 -----
 
 ### **Advanced Hydraulic Model**
-[hydraulic](https://github.com/DigitalTwin-Technology/excavator_sim_py/blob/main/resources/md/AdvanceHydraulics.md)
+[hydraulic](https://github.com/DigitalTwin-Technology/excavator_sim_py/blob/main/resources/md/AdvanceHydraulic.md)
 
 -----
 
