@@ -18,7 +18,7 @@ The package is organised into a primary module, `excavator_arm_simulation`, whic
 ### **Module Breakdown**
 
   * **`components.py`**: Defines the physical parts of the arm: the **Boom**, **Stick** (arm), and **Bucket**. [cite\_start]Each class contains physical properties like mass, length, and moment of inertia, with default values representing a light/medium class excavator[cite: 1, 2].
-  * **`hydraulic_system.py`**: Models the hydraulic cylinders that actuate the arm components. It calculates the force exerted by a cylinder based on oil pressure. [cite\_start]The simulation uses a maximum pressure consistent with the 250-350 bar working range specified in the source document[cite: 1].
+  * **`hydraulic_system.py`**: Models the advance hydraulic cylinders that actuate the arm components using flow rate.
   * **`dynamics.py`**: This is the core physics engine. It implements multi-body dynamics to calculate the arm's motion based on the forces and torques acting on it.
   * [cite\_start]**`controls.py`**: Simulates operator input by translating high-level commands (e.g., "boom up") into specific hydraulic cylinder pressures, mimicking the function of joystick controls[cite: 1].
   * **`simulation.py`**: The main orchestrator. This class brings together the arm, hydraulics, and dynamics, providing a simple interface to run the simulation step-by-step.
