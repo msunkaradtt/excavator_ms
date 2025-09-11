@@ -2,9 +2,6 @@
 
 # **Technical Reference: Integrating Advanced Robotics Concepts**
 
-**Version 1.0**
-**Date: September 10, 2025**
-
 ## 1\. Introduction 📜
 
 This document serves as a technical guide for extending the Excavator Arm Simulation package with advanced robotics and control concepts. It outlines the methodology for connecting the simulation's output and input to **Forward Kinematics**, **Inverse Kinematics (IK)**, and **Inverse Dynamics**.
