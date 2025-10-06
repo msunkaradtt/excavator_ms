@@ -65,7 +65,7 @@ def main():
 
             plotter.log_state(current_time, state, flow_rates)
             # Use carriage return to print on the same line for a smoother animation
-            print_state(f"{name} [t={i+1}/{duration}]", state),
+            print_state(f"{name} [t={i+1}/{duration}, current_time={current_time:.1f}]", state)
             time.sleep(0.01)
             current_time += time_step
         print() # Newline after each command sequence completes
